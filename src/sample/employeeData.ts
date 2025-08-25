@@ -1,0 +1,55 @@
+// lib/data.ts
+import { Employee } from '@/lib/employeType'
+
+export const employees: Employee[] = [
+  {
+    id: 'EMP-1001',
+    name: 'Ava Thompson',
+    email: 'ava.thompson@acme.com',
+    department: 'Engineering',
+    role: 'Frontend Engineer',
+    location: 'Bengaluru',
+    joinedAt: '2024-03-12',
+    status: 'Active',
+  },
+  {
+    id: 'EMP-1002',
+    name: 'Noah Patel',
+    email: 'noah.patel@acme.com',
+    department: 'Design',
+    role: 'Product Designer',
+    location: 'Mumbai',
+    joinedAt: '2023-11-01',
+    status: 'On Leave',
+  },
+  {
+    id: 'EMP-1003',
+    name: 'Mia Sharma',
+    email: 'mia.sharma@acme.com',
+    department: 'HR',
+    role: 'HR Business Partner',
+    location: 'Remote',
+    joinedAt: '2022-06-21',
+    status: 'Active',
+  },
+  {
+    id: 'EMP-1004',
+    name: 'Liam Verma',
+    email: 'liam.verma@acme.com',
+    department: 'Sales',
+    role: 'Account Executive',
+    location: 'Delhi',
+    joinedAt: '2025-01-09',
+    status: 'Active',
+  },
+  {
+    id: 'EMP-1005',
+    name: 'Ishaan Gupta',
+    email: 'ishaan.gupta@acme.com',
+    department: 'Engineering',
+    role: 'Backend Engineer',
+    location: 'Hyderabad',
+    joinedAt: '2024-07-18',
+    status: 'Exited',
+  },
+];
