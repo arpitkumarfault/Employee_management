@@ -5,7 +5,13 @@ export interface Employee {
   id: string;
   name: string;
   email: string;
-  department: 'Engineering' | 'Design' | 'HR' | 'Sales' | 'Finance' | 'Operations';
+  department:
+  'Engineering'
+  | 'Design'
+  | 'HR'
+  | 'Sales'
+  | 'Finance'
+  | 'Operations';
   role: string;
   location: string;
   joinedAt: string; // ISO date string

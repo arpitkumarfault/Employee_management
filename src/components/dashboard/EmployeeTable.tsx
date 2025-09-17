@@ -3,16 +3,16 @@ import React from 'react';
 import { MoreHorizontal } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
-import { Employee } from '@/lib/types';
+import { Employee, EmployeeStatus } from '@/lib/employeType';
 
 interface EmployeeTableProps {
   employees: Employee[];
 }
 
 const statusVariantMap = {
-  Active: 'success',
+  "Active": 'success',
   'On Leave': 'warning',
-  Terminated: 'danger',
+  "Terminated": 'danger',
 } as const;
 
 

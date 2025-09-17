@@ -249,7 +249,7 @@ const ManagerDashboard: React.FC = () => {
   ]
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
+    <div className="max-h-screen overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 flex">
       {/* Sidebar */}
       <aside className={`
         fixed md:relative z-50 h-full md:h-auto
@@ -315,7 +315,7 @@ const ManagerDashboard: React.FC = () => {
       )}
 
       {/* Main Content */}
-      <main className="flex-1 min-h-screen">
+      <main className="flex-1 max-h-screen min-h-screen overflow-y-scroll">
         {/* Header */}
         <header className="bg-slate-800/50 backdrop-blur-xl border-b border-slate-700/50 p-4 md:p-6">
           <div className="flex items-center justify-between">

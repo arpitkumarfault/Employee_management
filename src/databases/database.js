@@ -9,7 +9,7 @@ const dbConnect = async () => {
       return;
     }
 
-    await mongoose.connect(process.env.MONGO_URI);
+    await mongoose.connect("mongodb+srv://Akshay:3TCvoUkotwIfZMhA@cluster0.vojrv.mongodb.net/book-store?retryWrites=true&w=majority");
     console.log('Successfully connected to MongoDB');
   } catch (error) {
     console.error('MongoDB connection error:', error);

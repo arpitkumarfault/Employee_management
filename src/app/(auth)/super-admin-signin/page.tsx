@@ -33,7 +33,7 @@ interface FormErrors {
   password?: string;
 }
 
-export default function SuperAdminLogin(): JSX.Element {
+export default function SuperAdminLogin() {
   const { colors }: { colors: ColorTheme } = useTheme();
   const router = useRouter();
 
@@ -137,7 +137,7 @@ export default function SuperAdminLogin(): JSX.Element {
             <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-r from-purple-500 to-blue-500 rounded-3xl mb-6 shadow-lg shadow-purple-500/25">
               <Crown size={32} className="text-white" />
             </div>
-            
+
             <div className="inline-flex items-center space-x-2 bg-gradient-to-r from-purple-500/10 to-blue-500/10 backdrop-blur-md rounded-full px-4 py-2 mb-4 border border-purple-500/20">
               <Shield size={16} className="text-purple-300" />
               <span className="text-sm font-medium text-purple-300">Secure Admin Access</span>
@@ -149,7 +149,7 @@ export default function SuperAdminLogin(): JSX.Element {
                 Portal
               </span>
             </h1>
-            
+
             <p className="text-slate-400 text-lg">
               Sign in to access the administrative dashboard
             </p>

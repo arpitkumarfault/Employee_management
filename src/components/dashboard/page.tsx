@@ -5,7 +5,7 @@ import { Users, UserPlus, CalendarOff } from 'lucide-react';
 import { StatCard } from '@/components/dashboard/StatCard';
 import { DepartmentChart } from '@/components/dashboard/DepartmentChart';
 import { EmployeeTable } from '@/components/dashboard/EmployeeTable';
-import { Employee } from '@/lib/type';
+import { Employee } from '@/lib/employeType';
 // Note: RecentActivity component would be built similarly to the others.
 // We'll focus on the main layout here.
 

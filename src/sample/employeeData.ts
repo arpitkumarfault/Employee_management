@@ -50,6 +50,6 @@ export const employees: Employee[] = [
     role: 'Backend Engineer',
     location: 'Hyderabad',
     joinedAt: '2024-07-18',
-    status: 'Exited',
+    status: 'Terminated',
   },
 ];

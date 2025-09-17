@@ -7,12 +7,12 @@ import toast from 'react-hot-toast'
 import Image from 'next/image'
 import signup from '../../../../src/images/signup.png'
 import axios from 'axios'
-import { 
-  User, 
-  Mail, 
-  Building, 
-  Users, 
-  UserCheck, 
+import {
+  User,
+  Mail,
+  Building,
+  Users,
+  UserCheck,
   Crown,
   CheckCircle,
   ArrowLeft,
@@ -51,7 +51,7 @@ interface ColorTheme {
   fourth: string
 }
 
-export default function ApprovalRequestPage(): JSX.Element {
+export default function ApprovalRequestPage() {
   const { colors }: { colors: ColorTheme } = useTheme()
   const router = useRouter()
   const [successMessage, setSuccessMessage] = useState<boolean>(false)
@@ -71,7 +71,7 @@ export default function ApprovalRequestPage(): JSX.Element {
 
   const validateField = (name: keyof FormData, value: string): void => {
     const errors = { ...formErrors }
-    
+
     switch (name) {
       case 'username':
         if (value.length < 2) {
@@ -102,7 +102,7 @@ export default function ApprovalRequestPage(): JSX.Element {
           delete errors[name]
         }
     }
-    
+
     setFormErrors(errors)
   }
 
@@ -159,21 +159,21 @@ export default function ApprovalRequestPage(): JSX.Element {
   }
 
   const steps: Step[] = [
-    { 
-      id: 1, 
-      title: 'Personal Info', 
+    {
+      id: 1,
+      title: 'Personal Info',
       fields: ['username', 'email'],
       icon: User
     },
-    { 
-      id: 2, 
-      title: 'Role & Department', 
+    {
+      id: 2,
+      title: 'Role & Department',
       fields: ['role', 'department'],
       icon: Users
     },
-    { 
-      id: 3, 
-      title: 'Company Details', 
+    {
+      id: 3,
+      title: 'Company Details',
       fields: ['companyName', 'superAdminName'],
       icon: Building
     }
@@ -186,7 +186,7 @@ export default function ApprovalRequestPage(): JSX.Element {
 
   const canProceedToNextStep = (): boolean => {
     const stepFields = getCurrentStepFields()
-    return stepFields.every(field => 
+    return stepFields.every(field =>
       formData[field].trim() !== '' && !formErrors[field]
     )
   }
@@ -223,16 +223,16 @@ export default function ApprovalRequestPage(): JSX.Element {
               <Shield size={16} />
               <span className="text-sm font-medium">Secure Registration</span>
             </div>
-            
+
             <h1 className="text-4xl lg:text-6xl font-bold leading-tight">
               Request
               <span className="block bg-gradient-to-r from-yellow-200 to-yellow-400 bg-clip-text text-transparent">
                 Approval
               </span>
             </h1>
-            
+
             <p className="text-lg lg:text-xl text-purple-100 max-w-md leading-relaxed">
-              Join our Employee Management System by submitting your approval request. 
+              Join our Employee Management System by submitting your approval request.
               Our administrators will review and process your application.
             </p>
 
@@ -256,10 +256,10 @@ export default function ApprovalRequestPage(): JSX.Element {
           <div className="mt-8 lg:mt-auto">
             <div className="relative">
               <div className="absolute inset-0 bg-gradient-to-t from-purple-600/20 to-transparent rounded-2xl"></div>
-              <Image 
-                src={signup} 
-                alt="Approval Illustration" 
-                className="object-contain w-full h-auto rounded-2xl relative z-10" 
+              <Image
+                src={signup}
+                alt="Approval Illustration"
+                className="object-contain w-full h-auto rounded-2xl relative z-10"
               />
             </div>
           </div>
@@ -280,7 +280,7 @@ export default function ApprovalRequestPage(): JSX.Element {
                 </div>
               </div>
               <div className="w-full bg-slate-700 rounded-full h-2">
-                <div 
+                <div
                   className="bg-gradient-to-r from-purple-500 to-blue-500 h-2 rounded-full transition-all duration-500 ease-out"
                   style={{ width: `${getCompletionPercentage()}%` }}
                 ></div>
@@ -310,17 +310,16 @@ export default function ApprovalRequestPage(): JSX.Element {
                     <div key={step.id} className="flex items-center">
                       <div className={`
                         flex items-center justify-center w-10 h-10 rounded-full border-2 transition-all duration-300
-                        ${currentStep >= step.id 
-                          ? 'bg-gradient-to-r from-purple-500 to-blue-500 border-purple-500 text-white' 
+                        ${currentStep >= step.id
+                          ? 'bg-gradient-to-r from-purple-500 to-blue-500 border-purple-500 text-white'
                           : 'border-slate-600 text-slate-400 bg-slate-700/50'
                         }
                       `}>
                         <StepIcon size={16} />
                       </div>
                       {index < steps.length - 1 && (
-                        <div className={`w-8 h-0.5 mx-2 transition-all duration-300 ${
-                          currentStep > step.id ? 'bg-gradient-to-r from-purple-500 to-blue-500' : 'bg-slate-600'
-                        }`} />
+                        <div className={`w-8 h-0.5 mx-2 transition-all duration-300 ${currentStep > step.id ? 'bg-gradient-to-r from-purple-500 to-blue-500' : 'bg-slate-600'
+                          }`} />
                       )}
                     </div>
                   )
@@ -419,17 +418,16 @@ export default function ApprovalRequestPage(): JSX.Element {
                       Previous
                     </button>
                   )}
-                  
+
                   {currentStep < 3 ? (
                     <button
                       type="button"
                       onClick={() => canProceedToNextStep() && setCurrentStep(currentStep + 1)}
                       disabled={!canProceedToNextStep()}
-                      className={`flex-1 py-3 px-6 rounded-xl font-medium transition-all duration-300 ${
-                        canProceedToNextStep()
+                      className={`flex-1 py-3 px-6 rounded-xl font-medium transition-all duration-300 ${canProceedToNextStep()
                           ? 'bg-gradient-to-r from-purple-500 to-blue-500 text-white hover:shadow-lg hover:shadow-purple-500/25'
                           : 'bg-slate-700 text-slate-500 cursor-not-allowed'
-                      }`}
+                        }`}
                     >
                       Next Step
                     </button>
@@ -533,7 +531,7 @@ function EnhancedInputField({
   placeholder,
   error,
   type = 'text',
-}: EnhancedInputFieldProps): JSX.Element {
+}: EnhancedInputFieldProps) {
   return (
     <div className="space-y-2">
       <label htmlFor={name} className="block text-sm font-medium text-slate-300">
@@ -593,7 +591,7 @@ function EnhancedSelectField({
   icon,
   options,
   error,
-}: EnhancedSelectFieldProps): JSX.Element {
+}: EnhancedSelectFieldProps) {
   return (
     <div className="space-y-2">
       <label htmlFor={name} className="block text-sm font-medium text-slate-300">
